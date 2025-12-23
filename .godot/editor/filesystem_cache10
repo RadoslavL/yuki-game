@@ -1,0 +1,9 @@
+63f7b34db8d8cdea90c76aacccf841ec
+::res://::1766488053
+camera.gd::GDScript::7459071595086043626::1766401275::0::1::::<>Camera3D<><>0<>0<><>::
+icon.svg::CompressedTexture2D::6825038980656669833::1766399776::1766399776::1::::<><><>0<>0<>74b89a7b87e255eaec93baf654c88df8<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
+metal_object.gd::GDScript::3996857761274292574::1766453212::0::1::::<>RigidBody3D<><>0<>0<><>::
+movement.gd::GDScript::7061009076640367056::1766434167::0::1::::<>CharacterBody3D<><>0<>0<><>::
+movement_old.gd::GDScript::1987042107631265162::1766426497::0::1::::<>CharacterBody3D<><>0<>0<><>::
+node_3d.tscn::PackedScene::5492151195522299319::1766453402::0::1::::<><><>0<>0<><>::uid://c7un111jut105::::res://movement.gd<>uid://dejh24hgo40ne::::res://camera.gd<>uid://bt7fkmnjjllwo::::res://shield.gd<>uid://bw7dws4qr1tdm::::res://metal_object.gd
+shield.gd::GDScript::3786390894632561262::1766435046::0::1::::<>CharacterBody3D<><>0<>0<><>::

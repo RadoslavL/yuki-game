@@ -1,0 +1,103 @@
+[gd_scene load_steps=16 format=3 uid="uid://ckio6srlx0xs6"]
+
+[ext_resource type="Script" uid="uid://c7un111jut105" path="res://movement.gd" id="1_a202f"]
+[ext_resource type="Script" uid="uid://dejh24hgo40ne" path="res://camera.gd" id="2_noarx"]
+[ext_resource type="Script" uid="uid://bt7fkmnjjllwo" path="res://shield.gd" id="3_a0tk4"]
+[ext_resource type="Script" uid="uid://bw7dws4qr1tdm" path="res://metal_object.gd" id="4_r3fl7"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_4xowi"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_a202f"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_noarx"]
+size = Vector3(0.1, 2, 2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_noarx"]
+transparency = 1
+albedo_color = Color(0.59607846, 0.8784314, 1, 0.45882353)
+
+[sub_resource type="BoxMesh" id="BoxMesh_r3fl7"]
+material = SubResource("StandardMaterial3D_noarx")
+size = Vector3(0.1, 2, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4xowi"]
+size = Vector3(20, 1, 20)
+
+[sub_resource type="BoxMesh" id="BoxMesh_noarx"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_a0tk4"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_r3fl7"]
+
+[sub_resource type="SphereMesh" id="SphereMesh_r3fl7"]
+radius = 0.1
+height = 0.2
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_r3fl7"]
+radius = 0.1
+
+[node name="Node3D" type="Node3D"]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.29905045, -0.39477703, 0.8687462, -0.047086447, 0.903195, 0.42664003, -0.9530748, -0.16849303, 0.25151223, 4.8688116, 2.074551, 0.2029866)
+shadow_enabled = true
+
+[node name="Player" type="CharacterBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+script = ExtResource("1_a202f")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
+shape = SubResource("CapsuleShape3D_4xowi")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player"]
+mesh = SubResource("CapsuleMesh_a202f")
+
+[node name="Camera3D" type="Camera3D" parent="Player"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.47082782, 0)
+script = ExtResource("2_noarx")
+
+[node name="Shield" type="CharacterBody3D" parent="Player/Camera3D"]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 0, -0.18520904, -1)
+visible = false
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("3_a0tk4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Player/Camera3D/Shield"]
+shape = SubResource("BoxShape3D_noarx")
+disabled = true
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Player/Camera3D/Shield"]
+mesh = SubResource("BoxMesh_r3fl7")
+
+[node name="Ground" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ground"]
+shape = SubResource("BoxShape3D_4xowi")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ground"]
+transform = Transform3D(20, 0, 0, 0, 1, 0, 0, 0, 20, 0, 0, 0)
+mesh = SubResource("BoxMesh_noarx")
+
+[node name="Metal object" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 4.5)
+mass = 5.0
+linear_damp = 0.5
+angular_damp = 0.5
+script = ExtResource("4_r3fl7")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Metal object"]
+mesh = SubResource("BoxMesh_a0tk4")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Metal object"]
+shape = SubResource("BoxShape3D_r3fl7")
+
+[node name="Magnetic Field" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.888, 1.609, 4.046)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Magnetic Field"]
+mesh = SubResource("SphereMesh_r3fl7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Magnetic Field"]
+shape = SubResource("SphereShape3D_r3fl7")
